@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福岡4日3夜之旅 (2026完美升級版)</title>
+    <style>
+        :root {
+            --primary-color: #004085; /* 深蔚藍 */
+            --secondary-color: #3fa9f5; /* 天空藍 */
+            --dark-color: #2b3a4a;
+            --bg-color: #f0f4f8;
+            --trip-color: #1a73e8;
+            --gift-color: #ffa502;
+            --food-color: #ff6b6b; /* 美食專用粉紅/紅 */
+            --green-color: #2ed573;
+            --red-color: #ff4757;
+            --map-color: #34a853; /* Google Map 綠色 */
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 40, 85, 0.6), rgba(0, 40, 85, 0.7)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* 導覽標籤 */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 95px;
+            padding: 12px 8px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 64, 133, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片樣式 */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .hotel-card { border-left: 5px solid var(--trip-color); }
+        .gift-card { border-left: 5px solid var(--gift-color); }
+        .food-card { border-left: 5px solid var(--food-color); }
+        .flight-card { border-left: 5px solid #2f3640; background-color: #f8f9fa; }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .flight-card h3 { color: #2f3640; }
+        .gift-card h3 { color: var(--gift-color); }
+        .food-card h3 { color: var(--food-color); }
+
+        .time-badge {
+            background: #e1f0ff;
+            color: var(--primary-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* 圖片預留位 */
+        .photo-placeholder {
+            width: 100%;
+            height: 220px;
+            background-color: #eaeff2;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin: 15px 0;
+            font-style: italic;
+            overflow: hidden;
+            border: 1px dashed #ccd5db;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 營業時間與資訊板塊 */
+        .info-meta {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .info-meta p { margin: 5px 0; }
+
+        .pros-cons {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .pros { color: var(--green-color); font-size: 0.9rem; }
+        .cons { color: var(--red-color); font-size: 0.9rem; }
+
+        /* 按鈕群 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action:hover { opacity: 0.9; }
+        .btn-blue { background-color: var(--trip-color); }
+        .btn-green { background-color: var(--map-color); }
+        .btn-orange { background-color: var(--gift-color); }
+        .btn-red { background-color: var(--red-color); }
+
+        /* 子分頁系統 */
+        .sub-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .sub-btn {
+            padding: 10px 5px;
+            background: #e6eef8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .sub-btn.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .sub-content { display: none; }
+        .sub-content.active { display: block; }
+
+        /* 提醒區塊 */
+        .alert-box {
+            background-color: #fff5f5;
+            border: 1px solid #ffe3e3;
+            color: var(--red-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .spot-list {
+            margin: 10px 0;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+        .spot-list li { margin-bottom: 5px; }
+
+        footer { text-align: center; padding: 30px; color: #aaa; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>羊羊誠意打造福岡初體驗之4日3夜經典行程</h1>
+        <p>集食好西、風景同購物於一身既初心者獨遊懶人包</p>
+    </header>
+
+    <div class="container">
+        <!-- 導覽標籤 -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openDay(event, 'accommodation')">🏨 住宿精選</button>
+            <button class="tab-btn" onclick="openDay(event, 'day1')">Day 1<br><small>9月12日 (六)</small></button>
+            <button class="tab-btn" onclick="openDay(event, 'day2')">Day 2<br><small>9月13日 (日)</small></button>
+            <button class="tab-btn" onclick="openDay(event, 'day3')">Day 3<br><small>9月14日 (一)</small></button>
+            <button class="tab-btn" onclick="openDay(event, 'day4')">Day 4<br><small>9月15日 (二)</small></button>
+            <button class="tab-btn" onclick="openDay(event, 'food')">🍱 美食推介</button>
+            <button class="tab-btn" onclick="openDay(event, 'souvenirs')">🛍️ 必買手信</button>
+        </div>
+
+        <!-- 住宿推薦頁面 -->
+        <div id="accommodation" class="tab-content active">
+            <!-- 酒店 1 -->
+            <div class="card hotel-card">
+                <h3>1. VIA INN 博多口前 (Via Inn HakataGuchi Ekimae)</h3>
+                <div class="photo-placeholder"><img src="https://ak-d.tripcdn.com/images/0582i12000d54foieC87A_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F" alt="VIA INN" style="width:100%; height:100%; object-fit:cover;"></div>
+                
+                <div class="info-meta">
+                    <p><strong>📍 地址：</strong>福岡縣福岡市博多區博多站前2-17-11</p>
+                    <p><strong>🕒 時間：</strong>Check-in: 15:00 | Check-out: 10:00</p>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros"><strong>🟢 優點：</strong><br>• 新裝修好乾淨</div>
+                    <div class="cons"><strong>🔴 缺點：</strong><br>• 離車站少少遠</div>
+                </div>
+                <div class="btn-group">
+                    <a href="https://hk.trip.com/hotels/fukuoka-hotel-detail-34011489/via-inn-hakataguchi-ekimae-jr-west-group/?checkIn=2026-09-12&checkOut=2026-09-15&crn=1&adult=1&children=0" target="_blank" class="btn-action btn-blue">🔗 Trip.com 預訂</a>
+                    <a href="https://maps.app.goo.gl/R5cPDCP91MsZv89u8" target="_blank" class="btn-action btn-green">📍 Google Map 位置</a>
+                </div>
+            </div>
+
+            <!-- 酒店 2 -->
+            <div class="card hotel-card">
+                <h3>2. 博多綠色酒店1號館 (Hakata Green Hotel No.1)</h3>
+                <div class="photo-placeholder"><img src="https://ak-d.tripcdn.com/images/1mc1212000k4zckcjDA3A_R_600_400_R5.webp" alt="Green Hotel" style="width:100%; height:100%; object-fit:cover;"></div>
+                
+                <div class="info-meta">
+                    <p><strong>📍 地址：</strong>福岡縣福岡市博多區博多站中央街4-4</p>
+                    <p><strong>🕒 時間：</strong>Check-in: 13:00 | Check-out: 11:00</p>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros"><strong>🟢 優點：</strong><br>• 可以1點check-in</div>
+                    <div class="cons"><strong>🔴 缺點：</strong><br>• 未諗到</div>
+                </div>
+                <div class="btn-group">
+                    <a href="https://hk.trip.com/hotels/fukuoka-hotel-detail-2507661/hakata-green-hotel-no1/?checkIn=2026-09-12&checkOut=2026-09-15&crn=1&adult=1&children=0" target="_blank" class="btn-action btn-blue">🔗 Trip.com 預訂</a>
+                    <a href="https://maps.app.goo.gl/BnNRfURRmXzrJRnR6" target="_blank" class="btn-action btn-green">📍 Google Map 位置</a>
+                </div>
+            </div>
+
+            <!-- 酒店 3 -->
+            <div class="card hotel-card">
+                <h3>3. 博多舒適酒店 (Comfort Hotel Hakata)</h3>
+                <div class="photo-placeholder"><img src="https://ak-d.tripcdn.com/images/0224v12000aa4okhx9382_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F" alt="Comfort Hotel" style="width:100%; height:100%; object-fit:cover;"></div>
+                
+                <div class="info-meta">
+                    <p><strong>📍 地址：</strong>福岡縣福岡市博多區博多站前2-1-1</p>
+                    <p><strong>🕒 時間：</strong>Check-in: 15:00 | Check-out: 10:00</p>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros"><strong>🟢 優點：</strong><br>• 對正博多站，有免費早餐</div>
+                    <div class="cons"><strong>🔴 缺點：</strong><br>• 比較舊</div>
+                </div>
+                <div class="btn-group">
+                    <a href="https://hk.trip.com/hotels/detail/?cityEnName=Fukuoka&cityId=248&hotelId=1921500&checkIn=2026-09-12&checkOut=2026-09-15&adult=1&children=0&crn=1&ages=&curr=HKD&barcurr=HKD&hoteluniquekey=H4sIAAAAAAAA_-O6ysTFJMEodY6JY8rqS29YhRgNLCYKOTKAwI86B883gTvkWmtmOgTwFILFGOodGhn7D33ViPlc4DCD8c7i0hWMjBsZlxTYcl2fnOSwg5HxACPzCcZ9LAuYpnybaXGKhY3jQhujBMsllt2M0dVK2amVSlYmOkolmSU5qUpWSk8XzXvasOf5ilYlHaWU1OJkoBCQlZibX5pXAmQbmhvpGRsBRUoSKzxTwDqTE3OSS3MSS1JDKguAJpjpKGUWO5cUZRYEpeZmlpSkAlWlJeYUp4LEg1KLgTLJYEElP6AxRVCBzPw8iHZDFLGwxJzSVIgTgBa6pULtMKyNfcTCFB37iYXhF9A_Z6cA_dPEytDFyjCJlY3j5wluCZZdrFz-EYERrpG6lrpOF1j_skrJGRoYGJgaGpua6hokWiaam6RY6JpYmliYmeoaWpqZa3z80nvljbGRnRT_7dXn_zGfmXp3KuuxF3PmsiswanG5GJsZGVmaG5kZGTCeYpQCBoOlmYmZhZm5oZmpnlGSqbF_Yrqrm5uzlwdzEJuBubGFo1OUDRezV0CkYOWkkrNPZi-1l2L28HZR1HzLu89g5mt7LZCcIUwu8FuShvqt0AP2kdsEnixoAconsWZl6Hp4Z_wWLWDsYuQWYPRgjGCsYGxgZFzFyM7FbGBoKMC4gZFxB-N_GGB8xQiyAQAk007hQAIAAA&masterhotelid_tracelogid=100051355-0a9a74d8-494865-1967&detailFilters=17%7C1%7E17%7E1*31%7C1921500%7E31%7E1921500*80%7C0%7C1%7E80%7E0*29%7C1%7E29%7E1%7C1&display=exavg&subStamp=1600&isCT=true&isFlexible=F&locale=zh-HK" target="_blank" class="btn-action btn-blue">🔗 Trip.com 預訂</a>
+                    <a href="https://maps.app.goo.gl/RX3LUUuC88QRP6hg9" target="_blank" class="btn-action btn-green">📍 Google Map 位置</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 1 -->
+        <div id="day1" class="tab-content">
+            <div class="card flight-card">
+                <h3>✈️ 2026年9月12日 (六) 去程航班 (HB308)</h3>
+                <p><strong>大灣區航空 Greater Bay Airlines</strong></p>
+                <p>⏰ <strong>香港起飛 (HKG)：</strong>07:15 ➔ ⏰ <strong>抵達福岡 (FUK)：</strong>10:55</p>
+            </div>
+            
+            <div class="card">
+                <h3><span class="time-badge">10:55 - 12:30</span> 1. 抵達福岡機場 ➔ 出博多</h3>
+                <p>落機辦理入境，福岡機場出市區無敵快，坐6/7號巴士到終點站(博多站)大約15分鐘車程</p>
+                <div class="photo-placeholder"><img src="https://www.fukuoka-airport.jp/assets/access/img/pht_bus_i02.jpg" alt="Airport Bus" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="btn-group"><a href="https://www.klook.com/zh-HK/activity/158116-airport-bus-ticket-fukuoka-airport-hakata-station-by-nishitetsu-bus/">Klook預訂 (ref only, 即場買飛就ok)</a></div>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">12:30 - 14:30</span> 2. 酒店放行李 ➔ 搵食 + 順便買「努努雞」</h3>
+                <p>去酒店放低行李後，去博多站享用人氣午餐（如 Shin Shin 拉麵或 tanya HAKATA 牛舌）。</p>
+                <p class="alert-box" style="background-color: #fff9db; border-color: #ffe066; color: #f59f00;">💡 羊羊醒你：食飽飯記得順便去博多站 DEITOS 1樓買定「努努雞」炸雞盒，放返酒店雪櫃，今晚宵夜有著落！</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">16:30 - 18:30</span> 3. 返酒店房休息</h3>
+                <p>清晨機比較攰，強烈建議返房小休、沖個涼，回一回氣先再出發。</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">18:30 - 22:30</span> 4. 博多站人氣晚餐 ➔ 博多巴士總站 + 博多運河城夜遊</h3>
+                <p>晚餐推介：博多華味鳥水炊鍋。食飽之後開始豐富嘅夜間行程：</p>
+                <ul class="spot-list">
+                    <li><strong>1. 博多巴士總站 (Hakata Bus Terminal)：</strong>大樓高層有超巨型 Namco 遊戲機中心，夾公仔機極多，仲可以去抽最新嘅一番賞！</li>
+                    <li><strong>2. 博多運河城 (Canal City Hakata)：</strong>經典嘅大型水畔購物城，行街買衫極爽，仲可以睇埋定時播放嘅壯觀音樂噴泉水舞秀。</li>
+                </ul>
+                <p style="margin-top: 10px; font-weight: bold; color: var(--food-color);">🌙 宵夜時間：返酒店房開張今日買定嘅「冷冰冰努努雞」，爽！</p>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div id="day2" class="tab-content">
+            <div class="card">
+                <h3><span class="time-badge">07:30 - 09:00</span> 1. 博多站出發 ➔ 食神級明太子早餐</h3>
+                <p>一早先去博多站 KITTE 地下 1 樓嘅「喜水丸」食朝食，瘋狂狂續明太子，食飽就出發！</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">09:00 - 13:00</span> 2. 博多 ➔ 太宰府天滿宮觀光打卡</h3>
+                <p>由博多巴士總站搭直達巴士「旅人號」前往太宰府，參拜學問之神菅原道真。我哋將太宰府必去嘅兩個特色熱點分開列出：</p>
+                
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px; border-left: 3px solid var(--secondary-color);">
+                    <p><strong>☕ 隈研吾大師級星巴克 (太宰府天滿宮表參道店)</strong></p>
+                    <p>利用逾 2000 根木條交織而成嘅藝術級店面，完全無用一根釘，超震撼！</p>
+                    <p>📍 地址：福岡県太宰府市宰府3-2-43 | 🕒 營業時間：08:00 - 20:00</p>
+                </div>
+
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 10px; border-left: 3px solid var(--food-color);">
+                    <p><strong>🥖 YAMAYA BASE DAZAIFU (明太子輕食)</strong></p>
+                    <p>明太子老字號「やまや」特設。一定要買即叫即烤、外脆內軟爆醬嘅明太子法國麵包！</p>
+                    <p>📍 地址：福岡県太宰府市宰府3-2-5 | 🕒 營業時間：09:30 - 17:30</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">13:30 - 17:30</span> 3. 下午返回福岡市區（請選擇景點 Option）</h3>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="sub-btn active" id="btn-dazhao" onclick="toggleDay2Opt('dazhao')">Option 1: 大濠公園</button>
+                    <button class="sub-btn" id="btn-fukuoka-tower" onclick="toggleDay2Opt('fukuoka-tower')">Option 2: 福岡塔</button>
+                </div>
+
+                <!-- Option 1: 大濠公園 -->
+                <div id="opt-dazhao" class="day2-sub-content">
+                    <p><strong>【Option 1: 城市綠洲大濠公園】</strong></p>
+                    <p>福岡嘅城市後花園，風景秀麗，環湖散步、踩天鵝船定係去日式庭園都非常治癒，極具度假感。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市中央區大濠公園</p>
+                        <p><strong>🕒 營業時間：</strong>24小時開放（園內各設施及店舖各有不同）</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.app.goo.gl/BtwgHwVnddZt16zS9" target="_blank" class="btn-action btn-green">📍 Google Map</a>
+                        <a href="https://www.ohorikouen.jp/" target="_blank" class="btn-action btn-blue">🔗 大濠公園官方網站</a>
+                    </div>
+                </div>
+
+                <!-- Option 2: 福岡塔 -->
+                <div id="opt-fukuoka-tower" class="day2-sub-content" style="display:none;">
+                    <p><strong>【Option 2: 福岡標誌性地標福岡塔】</strong></p>
+                    <p>高達 234 米，外牆貼滿 8000 片鏡面嘅海濱高塔。登上展望台可以睇晒整個博多灣，塔下就是唯美嘅百道濱沙灘海濱公園。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市早良區百道浜2-3-26</p>
+                        <p><strong>🕒 營業時間：</strong>09:30 - 22:00 (最後入場 21:30)</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.app.goo.gl/uXpXgqF79pXwLptY6" target="_blank" class="btn-action btn-green">📍 Google Map</a>
+                        <a href="https://www.fukuokatower.co.jp/" target="_blank" class="btn-action btn-blue">🔗 福岡塔官方網站</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">18:00 - 22:00</span> 4. 天神夢幻藥院燒肉 ➔ 天神夜行街</h3>
+                <p>夜晚去天神，享用早一個月就訂好位嘅「藥院燒肉」大餐（和牛超高質！）。食飽後直接喺天神地下街同周邊各大百貨公司（如岩田屋、PARCO）瘋狂行街！</p>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div id="day3" class="tab-content">
+            <p style="margin-bottom:15px; font-weight:bold; color:var(--primary-color);">請選擇 Day 3 近郊 Option：</p>
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="openSub(event, 'opt-yufuin')">1. 由布院</button>
+                <button class="sub-btn" onclick="openSub(event, 'opt-cat')">2. 貓島</button>
+                <button class="sub-btn" onclick="openSub(event, 'opt-noko')">3. 能古島</button>
+                <button class="sub-btn" onclick="openSub(event, 'opt-umi')">4. 海之中道</button>
+            </div>
+
+            <!-- Option 1: 由布院 -->
+            <div id="opt-yufuin" class="sub-content active">
+                <div class="card">
+                    <h3>溫泉小鎮：由布院一日遊</h3>
+                    <p>搭乘觀光列車「由布院之森」前往全日女性票選第一名嘅溫泉小鎮。</p>
+                    <p><strong>🚩 3大觀光重點：</strong></p>
+                    <ul class="spot-list">
+                        <li><strong>湯之坪街道：</strong>商店街林立，順便買極速完售嘅 **B speak** 瑞士卷。</li>
+                        <li><strong>由布院童話村：</strong>英式夢幻小鎮風格，超好影。</li>
+                        <li><strong>金鱗湖：</strong>冷熱泉水交匯，湖面煙霧繚繞，風景如畫。</li>
+                    </ul>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>大分縣由布市湯布院町</p>
+                        <p><strong>🕒 營業時間：</strong>商店街一般為 10:00 - 17:00</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.google.com" target="_blank" class="btn-action btn-green">📍 由布院 Google Map</a>
+                        <a href="https://www.yufuin.gr.jp/" target="_blank" class="btn-action btn-orange">🔗 由布院觀光協會官網</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 2: 貓島 -->
+            <div id="opt-cat" class="sub-content">
+                <div class="card">
+                    <h3>貓奴天堂：相島 (貓島)</h3>
+                    <p>被 CNN 評選為世界六大貓島之一，島上有大量溫馴又親人嘅小貓。</p>
+                    <p><strong>🚩 3大觀光重點：</strong></p>
+                    <ul class="spot-list">
+                        <li><strong>港口群貓迎接：</strong>落船就有島貓過黎討摸，貓奴直接融化。</li>
+                        <li><strong>相島積石塚群：</strong>沿住海岸步道散步，睇壯觀嘅巨石同海岸線。</li>
+                        <li><strong>島上食堂：</strong>享用島上漁夫新鮮捕捉嘅特產海鮮定食。</li>
+                    </ul>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡縣糟屋郡新宮町相島</p>
+                        <p><strong>🕒 🚢 渡輪班次：</strong>每天固定5-6班（單程約20分鐘，務必預先留意船期）</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.google.com" target="_blank" class="btn-action btn-green">📍 新宮港碼頭 Map</a>
+                        <a href="https://www.town.shingu.fukuoka.jp/index.cfm/6,0,284,91,html" target="_blank" class="btn-action btn-orange">🔗 新宮町渡輪時刻表</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 3: 能古島 -->
+            <div id="opt-noko" class="sub-content">
+                <div class="card">
+                    <h3>海景花海：能古島海島公園</h3>
+                    <p>由姪濱渡輪碼頭坐船10分鐘。島上大片四季花海配合蔚藍海景，治癒度滿分。</p>
+                    <p><strong>🚩 3大觀光重點：</strong></p>
+                    <ul class="spot-list">
+                        <li><strong>博多灣絕景花海：</strong>秋季大波斯菊或春季油菜花，花海連接大海。</li>
+                        <li><strong>思出通 (思ひ出通り)：</strong>重現日本昭和年代街景嘅懷舊雜貨街。</li>
+                        <li><strong>NOKO NOTE：</strong>園內可自費體驗親手繪製「博多人形」陶藝。</li>
+                    </ul>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市西區能古1624</p>
+                        <p><strong>🕒 營業時間：</strong>平日 09:00 - 17:30 | 日及假期 09:00 - 18:30</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.google.com" target="_blank" class="btn-action btn-green">📍 能古島海島公園 Map</a>
+                        <a href="https://nokonoshima.com/" target="_blank" class="btn-action btn-orange">🔗 能古島海島公園官網</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 4: 海之中道 -->
+            <div id="opt-umi" class="sub-content">
+                <div class="card">
+                    <h3>單車與動物：海之中道海濱公園</h3>
+                    <p>超巨型國營公園，可以租架單車一邊吹海風一邊遊玩，親近大自然。</p>
+                    <p><strong>🚩 3大觀光重點：</strong></p>
+                    <ul class="spot-list">
+                        <li><strong>動物森林：</strong>近距離親親超級治癒嘅水豚、袋鼠同紅鸛。</li>
+                        <li><strong>單車環島專用徑：</strong>全園有完善單車路，睇大片粉蝶花海。</li>
+                        <li><strong>大草地大型遊樂設施：</strong>有超巨型彈床，瘋狂打卡拍照。</li>
+                    </ul>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市東區大字西戶崎18-25</p>
+                        <p><strong>🕒 營業時間：</strong>09:30 - 17:30 (3月-10月)</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://maps.google.com" target="_blank" class="btn-action btn-green">📍 海之中道公園 Map</a>
+                        <a href="https://uminaka-park.jp/" target="_blank" class="btn-action btn-orange">🔗 海之中道國營公園官網</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div id="day4" class="tab-content">
+            <div class="card">
+                <h3><span class="time-badge">08:30 - 10:00</span> 1. 起身酒店 Check-out + 食早餐</h3>
+                <p>退房並寄存行李。早餐推介去博多站附近食「うお田」嘅高質海鮮（詳見美食分頁）。</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">10:00 - 12:00</span> 2. 博多站最後衝刺買手信</h3>
+                <p>去博多站「みやげもん市場」買手信（別忘了買法式蝴蝶酥 Sabrina ）。</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="time-badge">12:00 - 12:30</span> 3. 博多出發 ➔ 福岡機場</h3>
+                <p>番酒店攞行李，搭地鐵到機場。請預留 2.5 至 3 小時辦理登機。</p>
+            </div>
+
+            <div class="card flight-card">
+                <h3>✈️ 2026年9月15日 (二) 回程航班 (HB309)</h3>
+                <p><strong>大灣區航空 Greater Bay Airlines</strong></p>
+                <p>⏰ <strong>福岡起飛 (FUK)：</strong>15:15 ➔ ⏰ <strong>抵達香港 (HKG)：</strong>18:10</p>
+            </div>
+        </div>
+
+        <!-- 美食推介頁面 -->
+        <div id="food" class="tab-content">
+            <p style="margin-bottom:15px; font-weight:bold; color:var(--food-color);">選擇想尋找美食嘅地區：</p>
+            <div class="sub-tabs">
+                <button class="sub-btn active" id="btn-f-hakata" onclick="toggleFood('f-hakata')">博多</button>
+                <button class="sub-btn" id="btn-f-tenjin" onclick="toggleFood('f-tenjin')">天神</button>
+                <button class="sub-btn" id="btn-f-dazaifu" onclick="toggleFood('f-dazaifu')">太宰府</button>
+                <button class="sub-btn" id="btn-f-yufuin" onclick="toggleFood('f-yufuin')">由布院</button>
+            </div>
+
+            <!-- 博多地區美食 -->
+            <div id="f-hakata" class="food-sub-content">
+                <div class="card food-card">
+                    <h3>1. 博多純情拉麵 Shin Shin</h3>
+                    <p>福岡必食豚骨拉麵！湯頭濃郁卻順口清甜，配上極細麵條，當地人與遊客都一致激推。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>博多 DEITOS 店 (博多站麵街道2樓)</p>
+                        <p><strong>🕒 營業時間：</strong>10:00 - 23:00</p>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>2. 博多華味鳥 (水炊鍋)</h3>
+                    <p>經典傳統雞肉火鍋。採用自家飼養「華味鳥」，湯底鮮甜濃郁，雞肉鮮嫩，暖胃首選。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市博多區博多站前3-23-17</p>
+                        <p><strong>🕒 營業時間：</strong>11:30 - 15:00 / 17:00 - 23:00</p>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>3. tanya HAKATA (たんや HAKATA)</h3>
+                    <p>超人氣高性價比烤牛舌定食！薄切牛舌炭香十足，配麥飯、山藥泥一齊食，口感彈牙。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>博多車站地下街博多 1番街</p>
+                        <p><strong>🕒 營業時間：</strong>07:00 - 22:00</p>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>4. うお田 (Uota)</h3>
+                    <p>精緻海鮮料理，奢華嘅「明太子鮭魚卵丼飯」視覺震撼，海鮮食材極其新鮮。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市博多區博多站前2-8-15 (三井花園飯店1樓)</p>
+                        <p><strong>🕒 營業時間：</strong>11:30 - 15:00 / 17:00 - 22:00</p>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>5. 博多の海鮮料理 喜水丸</h3>
+                    <p class="alert-box" style="background-color: #e6fffa; border-color: #b2f5ea; color: #008080;">🔥 羊羊大推：朝食(早餐)限定「明太子、高菜、白飯」無限任食！</p>
+                    <p>叫一份烤魚或刺身定食，就可以瘋狂無限續加明太子，用嚟做早餐簡直幸福感爆棚！</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>KITTE博多地下1樓</p>
+                        <p><strong>🕒 營業時間：</strong>07:30 - 23:00 (朝食段為 07:30 - 11:00)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 天神地區美食 -->
+            <div id="f-tenjin" class="food-sub-content" style="display:none;">
+                <div class="card food-card">
+                    <h3>1. 藥院燒肉</h3>
+                    <div class="alert-box">🚨 羊羊提醒：此店極度火爆，必須提早「1個月前」去網上系統搶位！</div>
+                    <p>天神週邊藥院區的高級和牛燒肉，肉質細緻、油花分布超完美，入口即化。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市中央區藥院週邊</p>
+                        <p><strong>🕒 營業時間：</strong>17:00 - 23:00</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="https://www.tablecheck.com/" target="_blank" class="btn-action btn-red">📆 TableCheck 預約官網</a>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>2. 元祖牛腸鍋樂天地 福岡天神總本店</h3>
+                    <p>もつ鍋老字號，堆得像小山一樣高嘅韭菜是招牌，醬油湯底同肥美牛腸堪稱絕配。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡市中央區天神1-10-14</p>
+                        <p><strong>🕒 營業時間：</strong>17:00 - 23:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 太宰府美食 -->
+            <div id="f-dazaifu" class="food-sub-content" style="display:none;">
+                <div class="card food-card">
+                    <h3>1. YAMAYA BASE DAZAIFU</h3>
+                    <p>やまや 旗下的網紅店，外脆內軟嘅「明太子法國麵包」即叫即烤，爆醬滋味超滿足。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>福岡縣太宰府市宰府3-2-5</p>
+                        <p><strong>🕒 營業時間：</strong>09:30 - 17:30</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 由布院美食 -->
+            <div id="f-yufuin" class="food-sub-content" style="display:none;">
+                <div class="card food-card">
+                    <h3>1. B speak</h3>
+                    <p>由布院神級瑞士卷蛋糕！蛋糕體綿密如雲朵，鮮奶油極度細緻，中午前基本絕版售罄。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>大分縣由布市湯布院町川上3040-2</p>
+                        <p><strong>🕒 營業時間：</strong>10:00 - 17:00</p>
+                    </div>
+                </div>
+
+                <div class="card food-card">
+                    <h3>2. 由布釜飯 心 (由布まぶし 心)</h3>
+                    <p>超人氣釜飯名店（豐後牛/地雞/鰻魚），獨創釜飯三食食法，炭香濃郁、高湯泡飯更是一絕。</p>
+                    <div class="info-meta">
+                        <p><strong>📍 地址：</strong>站前店 (由布院站步行1分鐘) / 金鱗湖店</p>
+                        <p><strong>🕒 營業時間：</strong>11:00 - 16:00 / 17:30 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 必買手信頁面 -->
+        <div id="souvenirs" class="tab-content">
+            <!-- 手信 1 -->
+            <div class="card gift-card">
+                <h3>1. 努努雞 (冷冰冰炸雞)</h3>
+                <p>福岡傳奇手信！**絕對不能加熱**，從雪櫃拎出來直接吃。外皮微辣甜香、冰涼香脆，當宵夜配啤酒堪稱無敵！</p>
+                <div class="info-meta">
+                    <p><strong>🛒 購買地點：</strong>博多車站 DEITOS 1樓「みやげもん市場」</p>
+                    <p><strong>🕒 營業時間：</strong>08:00 - 21:00</p>
+                </div>
+                <div class="btn-group"><a href="https://maps.app.goo.gl/w6f3Y2r999Bq9mZp6" target="_blank" class="btn-action btn-green">📍 購買點 Google Map</a></div>
+            </div>
+
+            <!-- 手信 2 -->
+            <div class="card gift-card">
+                <h3>2. 薫るバター Sabrina (法式奶油蝴蝶酥)</h3>
+                <p>超高人氣排隊甜點，精緻的花朵蝴蝶酥用上法國頂級奶油，酥脆爆棚。包裝精美，通常中午前售罄。</p>
+                <div class="info-meta">
+                    <p><strong>🛒 購買地點：</strong>博多車站內（AMU PLAZA博多手信專區）</p>
+                    <p><strong>🕒 營業時間：</strong>10:00 - 20:00</p>
+                </div>
+                <div class="btn-group"><a href="https://maps.app.goo.gl/g6m8X9r777Cp9vYp7" target="_blank" class="btn-action btn-green">📍 購買點 Google Map</a></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 福岡新手旅遊地圖 | 祝你有個愉快嘅旅程！</p>
+    </footer>
+
+    <script>
+        function openDay(evt, dayName) {
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+            }
+
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(dayName).className += " active";
+            evt.currentTarget.className += " active";
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openSub(evt, optName) {
+            var subcontent = document.getElementsByClassName("sub-content");
+            for (var i = 0; i < subcontent.length; i++) {
+                subcontent[i].className = subcontent[i].className.replace(" active", "");
+            }
+
+            var sublinks = document.getElementsByClassName("sub-btn");
+            for (var i = 0; i < sublinks.length; i++) {
+                sublinks[i].className = sublinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(optName).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        function toggleDay2Opt(optName) {
+            document.getElementById('opt-dazhao').style.display = 'none';
+            document.getElementById('opt-fukuoka-tower').style.display = 'none';
+            document.getElementById('btn-dazhao').classList.remove('active');
+            document.getElementById('btn-fukuoka-tower').classList.remove('active');
+
+            if(optName === 'dazhao') {
+                document.getElementById('opt-dazhao').style.display = 'block';
+                document.getElementById('btn-dazhao').classList.add('active');
+            } else {
+                document.getElementById('opt-fukuoka-tower').style.display = 'block';
+                document.getElementById('btn-fukuoka-tower').classList.add('active');
+            }
+        }
+
+        function toggleFood(areaId) {
+            var contents = document.getElementsByClassName("food-sub-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+            var buttons = document.querySelectorAll("#food .sub-tabs .sub-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            document.getElementById(areaId).style.display = "block";
+            document.getElementById("btn-" + areaId).classList.add("active");
+        }
+    </script>
+</body>
+</html>
